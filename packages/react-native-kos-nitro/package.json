@@ -1,0 +1,12 @@
+{
+  "name": "react-native-kos-nitro",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix packages/react-native-kos-nitro run build",
+    "codegen": "npm --prefix packages/react-native-kos-nitro run codegen",
+    "release": "npm --prefix packages/react-native-kos-nitro run release"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

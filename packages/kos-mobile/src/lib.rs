@@ -40,7 +40,7 @@ impl From<FromHexError> for KOSError {
 }
 
 #[derive(uniffi::Record)]
-struct KOSAccount {
+pub struct KOSAccount {
     pub chain_id: u32,
     pub private_key: String,
     pub public_key: String,
@@ -49,7 +49,7 @@ struct KOSAccount {
     pub options: Option<WalletOptions>,
 }
 #[derive(uniffi::Record)]
-struct KOSTransaction {
+pub struct KOSTransaction {
     pub chain_id: u32,
     pub raw: String,
     pub sender: String,
@@ -57,24 +57,24 @@ struct KOSTransaction {
 }
 
 #[uniffi::export]
-fn generate_mnemonic(size: i32) -> Result<String, KOSError> {
+pub fn generate_mnemonic(size: i32) -> Result<String, KOSError> {
     Ok(kos::crypto::mnemonic::generate_mnemonic(size as usize)?.to_phrase())
 }
 
 #[uniffi::export]
-fn validate_mnemonic(mnemonic: String) -> bool {
+pub fn validate_mnemonic(mnemonic: String) -> bool {
     kos::crypto::mnemonic::validate_mnemonic(mnemonic.as_str()).is_ok()
 }
 
 #[uniffi::export]
-fn get_path_by_chain(chain_id: u32, index: u32, use_legacy_path: bool) -> Result<String, KOSError> {
+pub fn get_path_by_chain(chain_id: u32, index: u32, use_legacy_path: bool) -> Result<String, KOSError> {
     let chain = get_chain_by(chain_id)?;
     let path = chain.get_path(index, use_legacy_path);
     Ok(path)
 }
 
 #[uniffi::export]
-fn generate_wallet_from_mnemonic(
+pub fn generate_wallet_from_mnemonic(
     mnemonic: String,
     chain_id: u32,
     index: u32,
@@ -108,7 +108,7 @@ fn generate_wallet_from_mnemonic(
 }
 
 #[uniffi::export]
-fn generate_wallet_from_private_key(
+pub fn generate_wallet_from_private_key(
     chain_id: u32,
     private_key: String,
     options: Option<WalletOptions>,
@@ -133,25 +133,25 @@ fn generate_wallet_from_private_key(
 }
 
 #[uniffi::export]
-fn encrypt_with_gcm(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
+pub fn encrypt_with_gcm(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
     let encrypted_data = CipherAlgo::GCM.encrypt(data.as_bytes(), password.as_str(), iterations)?;
     Ok(encrypted_data.encode_hex())
 }
 
 #[uniffi::export]
-fn encrypt_with_cbc(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
+pub fn encrypt_with_cbc(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
     let encrypted_data = CipherAlgo::CBC.encrypt(data.as_bytes(), password.as_str(), iterations)?;
     Ok(encrypted_data.encode_hex())
 }
 
 #[uniffi::export]
-fn encrypt_with_cfb(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
+pub fn encrypt_with_cfb(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
     let encrypted_data = CipherAlgo::CFB.encrypt(data.as_bytes(), password.as_str(), iterations)?;
     Ok(encrypted_data.encode_hex())
 }
 
 #[uniffi::export]
-fn decrypt(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
+pub fn decrypt(data: String, password: String, iterations: u32) -> Result<String, KOSError> {
     let data_in_byte = hex::decode(data)?;
     let decrypted_data = cipher::decrypt(&data_in_byte, password.as_str(), iterations)?;
     Ok(String::from_utf8_lossy(&decrypted_data).to_string())
@@ -165,7 +165,7 @@ fn get_chain_by(id: u32) -> Result<Box<dyn Chain>, KOSError> {
 }
 
 #[uniffi::export]
-fn sign_transaction(
+pub fn sign_transaction(
     account: KOSAccount,
     raw: String,
     options: Option<TransactionChainOptions>,
@@ -202,7 +202,7 @@ fn sign_transaction(
     })
 }
 #[uniffi::export]
-fn sign_message(account: KOSAccount, hex: String, legacy: bool) -> Result<Vec<u8>, KOSError> {
+pub fn sign_message(account: KOSAccount, hex: String, legacy: bool) -> Result<Vec<u8>, KOSError> {
     let chain_params = wallet_options_to_chain_type(account.chain_id, &account.options);
     let chain = get_chain_by_params(chain_params).ok_or_else(|| KOSError::UnsupportedChain {
         id: account.chain_id.to_string(),
@@ -226,12 +226,12 @@ fn sign_message(account: KOSAccount, hex: String, legacy: bool) -> Result<Vec<u8
 }
 
 #[uniffi::export]
-fn is_chain_supported(chain_id: u32) -> bool {
+pub fn is_chain_supported(chain_id: u32) -> bool {
     kos::chains::is_chain_supported(chain_id)
 }
 
 #[uniffi::export]
-fn get_supported_chains() -> Vec<u32> {
+pub fn get_supported_chains() -> Vec<u32> {
     kos::chains::get_supported_chains()
 }
 
