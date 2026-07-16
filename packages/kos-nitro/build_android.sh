@@ -24,6 +24,12 @@ if [[ "$HOST_ARCH" == "arm64" ]]; then
 fi
 PREBUILT_DIR="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/$HOST_OS-$HOST_ARCH"
 
+# Fall back to the x86_64 prebuilt directory when running an x86_64 NDK package
+# on Apple Silicon (the toolchain binaries are universal and work fine).
+if [[ ! -d "$PREBUILT_DIR" ]] && [[ "$HOST_ARCH" == "aarch64" ]]; then
+    PREBUILT_DIR="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/$HOST_OS-x86_64"
+fi
+
 if [[ ! -d "$PREBUILT_DIR" ]]; then
     echo "ERROR: Could not find NDK toolchain at $PREBUILT_DIR"
     exit 1
@@ -32,9 +38,25 @@ fi
 echo "Building kos-nitro Android static libraries..."
 
 export AR="$PREBUILT_DIR/bin/llvm-ar"
+
+export CC_aarch64_linux_android="$PREBUILT_DIR/bin/aarch64-linux-android${ANDROID_MIN_API}-clang"
+export CXX_aarch64_linux_android="$PREBUILT_DIR/bin/aarch64-linux-android${ANDROID_MIN_API}-clang++"
+export AR_aarch64_linux_android="$PREBUILT_DIR/bin/llvm-ar"
 export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$PREBUILT_DIR/bin/aarch64-linux-android${ANDROID_MIN_API}-clang"
+
+export CC_armv7_linux_androideabi="$PREBUILT_DIR/bin/armv7a-linux-androideabi${ANDROID_MIN_API}-clang"
+export CXX_armv7_linux_androideabi="$PREBUILT_DIR/bin/armv7a-linux-androideabi${ANDROID_MIN_API}-clang++"
+export AR_armv7_linux_androideabi="$PREBUILT_DIR/bin/llvm-ar"
 export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$PREBUILT_DIR/bin/armv7a-linux-androideabi${ANDROID_MIN_API}-clang"
+
+export CC_i686_linux_android="$PREBUILT_DIR/bin/i686-linux-android${ANDROID_MIN_API}-clang"
+export CXX_i686_linux_android="$PREBUILT_DIR/bin/i686-linux-android${ANDROID_MIN_API}-clang++"
+export AR_i686_linux_android="$PREBUILT_DIR/bin/llvm-ar"
 export CARGO_TARGET_I686_LINUX_ANDROID_LINKER="$PREBUILT_DIR/bin/i686-linux-android${ANDROID_MIN_API}-clang"
+
+export CC_x86_64_linux_android="$PREBUILT_DIR/bin/x86_64-linux-android${ANDROID_MIN_API}-clang"
+export CXX_x86_64_linux_android="$PREBUILT_DIR/bin/x86_64-linux-android${ANDROID_MIN_API}-clang++"
+export AR_x86_64_linux_android="$PREBUILT_DIR/bin/llvm-ar"
 export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$PREBUILT_DIR/bin/x86_64-linux-android${ANDROID_MIN_API}-clang"
 
 for i in "${!ANDROID_ARCHS[@]}"; do
