@@ -2,9 +2,6 @@
   "name": "kos-craby",
   "version": "0.3.0",
   "description": "KleverOS React Native TurboModule built with Craby",
-  "workspaces": [
-    "example"
-  ],
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -42,7 +39,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "prepack": "yarn build",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "lint": "biome check",
     "build": "crabygen build && tsdown",

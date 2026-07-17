@@ -16,6 +16,12 @@ npm run typecheck
 
 # Native Android + iOS artifacts + JS bundle
 npm run build
+
+# Example app (separate npm project)
+cd example
+npm install
+npx tsc --noEmit
+npm test
 ```
 
 ## Important setup
@@ -47,3 +53,4 @@ export CARGO_TARGET_I686_LINUX_ANDROID_LINKER=$ANDROID_NDK_HOME/toolchains/llvm/
 - `Promise<T>` in Rust is `Result<T, anyhow::Error>` from `craby::prelude`.
 - `kos` `ChainError` does not implement `std::error::Error`; convert to `anyhow::Error` with `anyhow!(e.to_string())`.
 - `lwk_*` and `ecies` crates are used only by `KosSigner`; `bigdecimal`/`num-bigint`/`num-traits` only by `KosNumbers`.
+- The `example` app depends on `kos-craby` via `file:..` and has its own `node_modules`; run `npm install` inside `example` before building/running.

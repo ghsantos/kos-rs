@@ -68,11 +68,33 @@ export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$ANDROID_NDK_HOME/toolchains/llv
 export CARGO_TARGET_I686_LINUX_ANDROID_LINKER=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64/bin/i686-linux-android23-clang
 ```
 
+## Example app
+
+A runnable React Native example is in `packages/kos-craby/example`:
+
+```bash
+cd packages/kos-craby/example
+npm install
+
+# iOS (CocoaPods + New Architecture)
+cd ios
+bundle install # only once
+bundle exec pod install
+cd ..
+npx react-native run-ios
+
+# Android (New Architecture is enabled in gradle.properties)
+npx react-native run-android
+```
+
+The app has buttons to exercise `KosCraby`, `KosNumbers`, and `KosSigner` and logs the results.
+
 ## Verification
 
 - Rust compile/test: `cargo test --lib` (from `packages/kos-craby`)
 - TypeScript typecheck: `npm run typecheck`
 - Native build: `npm run build`
+- Example app render test: `cd example && npm test`
 
 ## Known issues / notes
 
