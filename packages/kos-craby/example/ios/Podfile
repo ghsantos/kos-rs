@@ -30,5 +30,34 @@ target 'example' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Xcode 26 workaround: the version of fmt vendored by React Native 0.82.x
+    # (11.0.2) uses consteval patterns that newer Apple Clang rejects.
+    # Patch base.h to disable consteval for the fmt pod.
+    fmt_base = File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', 'base.h')
+    if File.exist?(fmt_base)
+      content = File.read(fmt_base)
+      unless content.include?('Xcode 26 workaround')
+        patched = content.gsub(
+          /^(#elif defined\(__cpp_consteval\)\n#\s*define FMT_USE_CONSTEVAL) 1/,
+          "// Xcode 26 workaround: disable consteval\n\\1 0"
+        )
+        if patched != content
+          File.chmod(0644, fmt_base)
+          File.write(fmt_base, patched)
+        end
+      end
+    end
+
+    # Also force the C++ standard back to c++17 for the affected third-party
+    # pods so that newer Clang constexpr/consteval rules are not enforced.
+    affected_pods = ['fmt', 'glog', 'RCT-Folly', 'Yoga']
+    installer.pods_project.targets.each do |target|
+      if affected_pods.include?(target.name)
+        target.build_configurations.each do |config|
+          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+        end
+      end
+    end
   end
 end
