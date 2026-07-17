@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext"],
+    "types": ["node", "jest"],
+    "jsx": "react-native",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "strict": true,
+    "allowJs": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "paths": {
+      "kos-craby": ["./src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "example/**/*.ts", "example/**/*.tsx"],
+  "exclude": ["**/dist/*", "**/node_modules", "**/Pods"]
+}

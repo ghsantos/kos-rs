@@ -1,0 +1,8 @@
+[project]
+name = "kos_craby"
+source_dir = "src"
+
+[android]
+package_name = "rs.craby.koscraby"
+
+[ios]

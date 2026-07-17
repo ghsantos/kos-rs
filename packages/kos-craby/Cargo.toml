@@ -1,0 +1,18 @@
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+authors = ["Klever <kos@klever.io>"]
+license = "Apache-2.0"
+repository = "https://github.com/klever-io/kos-rs"
+homepage = "https://klever.org/"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
+panic = "unwind"
