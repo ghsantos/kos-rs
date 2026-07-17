@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
+
 import {KosCraby, KosNumbers, KosSigner, type BigNumber} from 'kos-craby';
 
 const TEST_MNEMONIC =
@@ -168,9 +169,9 @@ export default function App() {
       </View>
       <ScrollView style={styles.logs}>
         {logs.map((line, i) => (
-          <Text key={i} style={styles.line}>
-            {line}
-          </Text>
+          <View key={i}>
+            <Text style={styles.line}>{line}</Text>
+          </View>
         ))}
       </ScrollView>
     </SafeAreaView>

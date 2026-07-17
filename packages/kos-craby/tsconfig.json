@@ -12,5 +12,5 @@
     "allowJs": false,
     "skipLibCheck": true
   },
-  "exclude": ["**/dist/*"]
+  "exclude": ["**/dist/*", "example"]
 }
