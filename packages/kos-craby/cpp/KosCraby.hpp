@@ -16,6 +16,8 @@ public:
   KosCraby(std::shared_ptr<facebook::react::CallInvoker> jsInvoker);
   ~KosCraby();
 
+  static std::string dataPath;
+
 protected:
   std::shared_ptr<facebook::react::CallInvoker> callInvoker_;
 };
